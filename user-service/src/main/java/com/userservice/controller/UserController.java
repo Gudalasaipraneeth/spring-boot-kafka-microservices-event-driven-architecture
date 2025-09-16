@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import javax.validation.Valid;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
+
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/user")
@@ -35,5 +38,10 @@ public class UserController {
             .map(DefaultMessageSourceResolvable::getDefaultMessage)
             .collect(Collectors.joining(", "));
         return ResponseEntity.badRequest().body("Validation failed: " + errorMessage);
+    }
+
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("User Service is up");
     }
 }
