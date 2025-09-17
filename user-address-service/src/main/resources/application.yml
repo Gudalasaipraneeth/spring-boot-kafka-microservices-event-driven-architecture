@@ -26,3 +26,13 @@ kafka:
       consumerGroup: ${spring.application.name}-user-created-consumer
       replicationFactor: 1
       retentionInMs: 604800000
+
+logging:
+  level:
+    root: info
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
