@@ -66,6 +66,13 @@ services:
       - "8802:8802"
     depends_on:
       - kafka
+  notification-consumer:
+    build:
+      context: ./notification-consumer
+    ports:
+      - "8803:8803"
+    depends_on:
+      - kafka
 
 volumes:
   zookeeper_data:
