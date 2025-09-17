@@ -21,4 +21,9 @@ public class AddressController {
     public ResponseEntity<Address> getAddressByUserId(@PathVariable Long userId) {
         return new ResponseEntity<>(addressService.getAddressByUserId(userId), HttpStatus.OK);
     }
+
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("User Address Service is up");
+    }
 }
