@@ -59,6 +59,13 @@ services:
       - "8801:8801"
     depends_on:
       - kafka
+  user-address-service:
+    build:
+      context: ./user-address-service
+    ports:
+      - "8802:8802"
+    depends_on:
+      - kafka
 
 volumes:
   zookeeper_data:
